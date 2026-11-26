@@ -238,7 +238,6 @@ const required = [
   ['sidebar.panellist', 'dsh-vcg'],
   ['main', 'dsh-vcg'],
   ['conversation.view', 'vcg'],
-  ['conversation.hero.options', 'vcg-new-chat'],
   ['sidebar.panellist', 'dsh-vcg-repo'],
   ['main', 'dsh-vcg-repo'],
 ]
@@ -246,6 +245,8 @@ for (const [slot, id] of required) {
   const found = bySlot(slot).some((entry) => entry.id === id && typeof entry.component === 'function')
   check(`registers ${slot}#${id}`, found, JSON.stringify(bySlot(slot).map((entry) => entry.id)))
 }
+/* v1.3.2: the blank-session hero no longer offers a VCG button. */
+check('does not register conversation.hero.options#vcg-new-chat', bySlot('conversation.hero.options').length === 0, JSON.stringify(bySlot('conversation.hero.options').map((entry) => entry.id)))
 
 /* ----------------------------------------------------- one-pass render */
 
